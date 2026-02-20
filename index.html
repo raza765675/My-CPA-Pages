@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Paid for Your Opinions | Surveys 2 Cash</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 500px;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+        }
+        .header-text { color: #333; font-size: 28px; font-weight: bold; margin-bottom: 5px; }
+        .sub-text { color: #666; font-size: 16px; margin-bottom: 20px; }
+        .main-img { width: 100%; border-radius: 10px; margin-bottom: 15px; }
+        
+        /* Timer Style */
+        .timer-box {
+            background: #fff3f3;
+            color: #d9534f;
+            padding: 10px;
+            border: 1px dashed #d9534f;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: block;
+            background: #00c853;
+            color: white;
+            padding: 18px;
+            font-size: 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Pop-up Notification */
+        #notification {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #333;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+<div id="notification">Someone just earned $25.00!</div>
+
+<div class="container">
+    <div class="header-text">Get Paid for Your Opinions</div>
+    <div class="sub-text">Earn On Your First Survey - Today!</div>
+    
+    <img src="https://i.ibb.co/VpDk7zP/1000066488.png" alt="Earning Illustration" class="main-img">
+
+    <div class="timer-box">
+        ⚠️ Hurry! This offer expires in: <span id="timer">05:00</span>
+    </div>
+
+    <a href="https://singingfiles.com/show.php?l=0&u=2040190&id=73805" class="cta-button">CLAIM YOUR SPOT NOW</a>
+
+    <p style="font-size: 12px; color: #999; margin-top: 15px;">*No credit card required. Free sign up.</p>
+</div>
+
+<script>
+    // Countdown Timer Logic
+    function startTimer(duration, display) {
+        var timer = duration, minutes, seconds;
+        setInterval(function () {
+            minutes = parseInt(timer / 60, 10);
+            seconds = parseInt(timer % 60, 10);
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+            display.textContent = minutes + ":" + seconds;
+            if (--timer < 0) { timer = duration; }
+        }, 1000);
+    }
+
+    // Fake Notification Logic
+    const names = ["John", "Sarah", "Mike", "Emily", "David", "Jessica"];
+    function showNotification() {
+        const notify = document.getElementById('notification');
+        const randomName = names[Math.floor(Math.random() * names.length)];
+        notify.innerHTML = `✅ ${randomName} just earned $15.50 from a survey!`;
+        notify.style.display = 'block';
+        setTimeout(() => { notify.style.display = 'none'; }, 4000);
+    }
+
+    window.onload = function () {
+        startTimer(300, document.querySelector('#timer'));
+        setInterval(showNotification, 8000); // Show every 8 seconds
+    };
+</script>
+
+</body>
+</html>
